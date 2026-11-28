@@ -1,0 +1,732 @@
+==== job 47933 (t4-fases) em 2026-11-28 16:37:02
+nos: atlantica[13-16]   DADOS=dados/ctu13_s1.bin K=16 AMOSTRA=100000 SEMENTE=42 REPS=10
+git: 41f9278
+---- lscpu (no atlantica13)
+CPU(s):                          16
+Thread(s) per core:              2
+Core(s) per socket:              4
+Socket(s):                       2
+NUMA node(s):                    2
+Model name:                      Intel(R) Xeon(R) CPU           E5520  @ 2.27GHz
+---- como o Slurm conta as CPUs deste no (os scripts supoem CPUTot=16)
+CoresPerSocket=4 CPUTot=16 Sockets=2 ThreadsPerCore=2 
+---- Open MPI
+mpirun (Open MPI) 4.1.1
+---- entrada
+-rw-r--r-- 1 cp33013 CP330 225970900 Nov 28 16:21 dados/ctu13_s1.bin
+-rw-r--r-- 1 cp33013 CP330      1046 Nov 28 16:21 dados/ctu13_s1.json
+====
+DISTRIBUICAO P=1 (srun -N 1 -n 1 -c 2 --cpu-bind=cores --distribution=block ):       1 atlantica14 
+MASCARA P=1 cpu-bind=MASK - atlantica14, task  0  0 [631092]: mask 0x101 set
+DISTRIBUICAO P=2 (srun -N 1 -n 2 -c 2 --cpu-bind=cores --distribution=block ):       2 atlantica14 
+MASCARA P=2 cpu-bind=MASK - atlantica14, task  1  1 [631108]: mask 0x202 set
+MASCARA P=2 cpu-bind=MASK - atlantica14, task  0  0 [631107]: mask 0x101 set
+DISTRIBUICAO P=4 (srun -N 1 -n 4 -c 2 --cpu-bind=cores --distribution=block ):       4 atlantica14 
+MASCARA P=4 cpu-bind=MASK - atlantica14, task  2  2 [631125]: mask 0x404 set
+MASCARA P=4 cpu-bind=MASK - atlantica14, task  3  3 [631126]: mask 0x808 set
+MASCARA P=4 cpu-bind=MASK - atlantica14, task  1  1 [631124]: mask 0x202 set
+MASCARA P=4 cpu-bind=MASK - atlantica14, task  0  0 [631123]: mask 0x101 set
+DISTRIBUICAO P=8 (srun -N 1 -n 8 -c 2 --cpu-bind=cores --distribution=block ):       8 atlantica14 
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  6  6 [631147]: mask 0x4040 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  1  1 [631142]: mask 0x202 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  5  5 [631146]: mask 0x2020 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  0  0 [631141]: mask 0x101 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  3  3 [631144]: mask 0x808 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  4  4 [631145]: mask 0x1010 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  7  7 [631148]: mask 0x8080 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  2  2 [631143]: mask 0x404 set
+DISTRIBUICAO P=16 (srun -N 2 -n 16 -c 2 --cpu-bind=cores --distribution=block ):       8 atlantica14       8 atlantica15 
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  7  7 [631170]: mask 0x8080 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  1  1 [631164]: mask 0x202 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  3  3 [631166]: mask 0x808 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  2  2 [631165]: mask 0x404 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  5  5 [631168]: mask 0x2020 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  4  4 [631167]: mask 0x1010 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  6  6 [631169]: mask 0x4040 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  0  0 [631163]: mask 0x101 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 14  6 [826599]: mask 0x4040 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task  8  0 [826593]: mask 0x101 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task  9  1 [826594]: mask 0x202 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 10  2 [826595]: mask 0x404 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 11  3 [826596]: mask 0x808 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 12  4 [826597]: mask 0x1010 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 13  5 [826598]: mask 0x2020 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 15  7 [826600]: mask 0x8080 set
+DISTRIBUICAO P=32 (srun -N 4 -n 32 -c 2 --cpu-bind=cores --distribution=block ):       8 atlantica13       8 atlantica14       8 atlantica15       8 atlantica16       1 srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node. 
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 23  7 [826623]: mask 0x8080 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 22  6 [826622]: mask 0x4040 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 16  0 [826616]: mask 0x101 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 18  2 [826618]: mask 0x404 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 19  3 [826619]: mask 0x808 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 20  4 [826620]: mask 0x1010 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 17  1 [826617]: mask 0x202 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 21  5 [826621]: mask 0x2020 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 11  3 [631189]: mask 0x808 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task  9  1 [631187]: mask 0x202 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 15  7 [631193]: mask 0x8080 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task  8  0 [631186]: mask 0x101 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 10  2 [631188]: mask 0x404 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 12  4 [631190]: mask 0x1010 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 14  6 [631192]: mask 0x4040 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 13  5 [631191]: mask 0x2020 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 25  1 [584766]: mask 0x202 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 29  5 [584770]: mask 0x2020 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 31  7 [584772]: mask 0x8080 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 26  2 [584767]: mask 0x404 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 27  3 [584768]: mask 0x808 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 24  0 [584765]: mask 0x101 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 28  4 [584769]: mask 0x1010 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 30  6 [584771]: mask 0x4040 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  0  0 [559488]: mask 0x101 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  1  1 [559489]: mask 0x202 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  3  3 [559491]: mask 0x808 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  5  5 [559493]: mask 0x2020 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  7  7 [559495]: mask 0x8080 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  2  2 [559490]: mask 0x404 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  4  4 [559492]: mask 0x1010 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  6  6 [559494]: mask 0x4040 set
+DISTRIBUICAO P=64 (srun -N 4 -n 64 -c 1 --cpu-bind=threads --distribution=block ):      16 atlantica13      16 atlantica14      16 atlantica15      16 atlantica16 
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 51  3 [584791]: mask 0x200 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 59 11 [584799]: mask 0x2000 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 56  8 [584796]: mask 0x10 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 52  4 [584792]: mask 0x4 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 54  6 [584794]: mask 0x400 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 49  1 [584789]: mask 0x2 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 53  5 [584793]: mask 0x8 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 55  7 [584795]: mask 0x800 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 63 15 [584803]: mask 0x8000 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 48  0 [584788]: mask 0x1 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 50  2 [584790]: mask 0x100 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 62 14 [584802]: mask 0x4000 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 61 13 [584801]: mask 0x80 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 57  9 [584797]: mask 0x20 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 58 10 [584798]: mask 0x1000 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 60 12 [584800]: mask 0x40 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 41  9 [826647]: mask 0x20 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 43 11 [826649]: mask 0x2000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 44 12 [826650]: mask 0x40 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 33  1 [826639]: mask 0x2 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 40  8 [826646]: mask 0x10 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 42 10 [826648]: mask 0x1000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 47 15 [826653]: mask 0x8000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 35  3 [826641]: mask 0x200 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 36  4 [826642]: mask 0x4 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 46 14 [826652]: mask 0x4000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 34  2 [826640]: mask 0x100 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 32  0 [826638]: mask 0x1 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 37  5 [826643]: mask 0x8 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 45 13 [826651]: mask 0x80 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 39  7 [826645]: mask 0x800 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 38  6 [826644]: mask 0x400 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  0  0 [559548]: mask 0x1 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  1  1 [559549]: mask 0x2 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  2  2 [559550]: mask 0x100 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  4  4 [559552]: mask 0x4 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  5  5 [559553]: mask 0x8 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 11 11 [559559]: mask 0x2000 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 12 12 [559560]: mask 0x40 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  6  6 [559554]: mask 0x400 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  7  7 [559555]: mask 0x800 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  8  8 [559556]: mask 0x10 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 10 10 [559558]: mask 0x1000 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 13 13 [559561]: mask 0x80 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  3  3 [559551]: mask 0x200 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 16  0 [631207]: mask 0x1 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 17  1 [631208]: mask 0x2 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 19  3 [631210]: mask 0x200 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 20  4 [631211]: mask 0x4 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 21  5 [631212]: mask 0x8 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 23  7 [631214]: mask 0x800 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 24  8 [631215]: mask 0x10 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 25  9 [631216]: mask 0x20 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 27 11 [631218]: mask 0x2000 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 28 12 [631219]: mask 0x40 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 31 15 [631222]: mask 0x8000 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 18  2 [631209]: mask 0x100 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 22  6 [631213]: mask 0x400 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 26 10 [631217]: mask 0x1000 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 29 13 [631220]: mask 0x80 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 30 14 [631221]: mask 0x4000 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  9  9 [559557]: mask 0x20 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 14 14 [559562]: mask 0x4000 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 15 15 [559563]: mask 0x8000 set
+---- repeticao 1
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=1.9276 init=0.0725 laco=45.1335 total=45.2059 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,1.927554,0.072454,45.133487,45.205941
+FASES,mpi_allreduce,1,45.133239,45.133239,45.133239,0.000241,0.000241,0.000241,0.000005,0.000005,0.000005
+VERIFCUSTO,mpi_allreduce,1,0.000241
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0825 init=0.0644 laco=22.4960 total=22.5604 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.082463,0.064383,22.495996,22.560379
+FASES,mpi_allreduce,2,22.465035,22.435502,22.494568,0.030377,0.000797,0.059957,0.000581,0.000535,0.000628
+VERIFCUSTO,mpi_allreduce,2,0.000797
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0520 init=0.0635 laco=11.6192 total=11.6827 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.052012,0.063477,11.619216,11.682693
+FASES,mpi_allreduce,4,11.336468,11.212741,11.609850,0.282010,0.008530,0.405670,0.000736,0.000652,0.000834
+VERIFCUSTO,mpi_allreduce,4,0.000684
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0522 init=0.0639 laco=6.2839 total=6.3478 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052217,0.063932,6.283857,6.347788
+FASES,mpi_allreduce,8,5.994527,5.880289,6.250515,0.288373,0.032307,0.402656,0.000953,0.000908,0.001031
+VERIFCUSTO,mpi_allreduce,8,0.000672
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.9632 init=0.0862 laco=3.1421 total=3.2283 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.963237,0.086239,3.142073,3.228312
+FASES,mpi_allreduce,16,2.969682,2.935866,3.100676,0.164427,0.030376,0.200606,0.007905,0.004400,0.011012
+VERIFCUSTO,mpi_allreduce,16,0.002049
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.4831 init=0.0939 laco=1.5745 total=1.6684 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.483139,0.093919,1.574483,1.668402
+FASES,mpi_allreduce,32,1.489139,1.465370,1.552886,0.068980,0.003232,0.093754,0.015985,0.014011,0.018583
+VERIFCUSTO,mpi_allreduce,32,0.002866
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.2045 laco=1.7000 total=1.9045 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015237,0.204519,1.699981,1.904500
+FASES,mpi_allreduce,64,1.473238,1.426866,1.558463,0.138323,0.040818,0.244819,0.087753,0.020282,0.219222
+VERIFCUSTO,mpi_allreduce,64,0.003729
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 2
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0151 init=0.2187 laco=1.7029 total=1.9217 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015150,0.218720,1.702941,1.921660
+FASES,mpi_allreduce,64,1.473604,1.428908,1.561920,0.140315,0.041210,0.246775,0.088176,0.019884,0.218278
+VERIFCUSTO,mpi_allreduce,64,0.003450
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0136 init=0.0955 laco=1.5815 total=1.6770 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013581,0.095468,1.581505,1.676972
+FASES,mpi_allreduce,32,1.494515,1.465777,1.555406,0.070084,0.009003,0.100064,0.016441,0.014105,0.019381
+VERIFCUSTO,mpi_allreduce,32,0.003901
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0267 init=0.0746 laco=3.1442 total=3.2188 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026682,0.074582,3.144191,3.218774
+FASES,mpi_allreduce,16,2.983455,2.936276,3.067986,0.152737,0.065752,0.199559,0.007902,0.006383,0.010614
+VERIFCUSTO,mpi_allreduce,16,0.002313
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0525 init=0.0640 laco=6.2335 total=6.2975 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052474,0.063974,6.233533,6.297507
+FASES,mpi_allreduce,8,5.965886,5.878361,6.212299,0.266707,0.020200,0.354292,0.000933,0.000850,0.001030
+VERIFCUSTO,mpi_allreduce,8,0.000655
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0519 init=0.0623 laco=11.7393 total=11.8016 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.051885,0.062342,11.739298,11.801639
+FASES,mpi_allreduce,4,11.339135,11.190108,11.737619,0.399404,0.000864,0.548467,0.000753,0.000721,0.000812
+VERIFCUSTO,mpi_allreduce,4,0.000712
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0765 init=0.0642 laco=22.4683 total=22.5326 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.076479,0.064244,22.468308,22.532552
+FASES,mpi_allreduce,2,22.447709,22.428567,22.466852,0.020005,0.000930,0.039081,0.000586,0.000525,0.000648
+VERIFCUSTO,mpi_allreduce,2,0.000930
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1249 init=0.0702 laco=45.1101 total=45.1802 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.124862,0.070155,45.110085,45.180239
+FASES,mpi_allreduce,1,45.109860,45.109860,45.109860,0.000220,0.000220,0.000220,0.000003,0.000003,0.000003
+VERIFCUSTO,mpi_allreduce,1,0.000220
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 3
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1255 init=0.0703 laco=46.8352 total=46.9055 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.125509,0.070261,46.835207,46.905468
+FASES,mpi_allreduce,1,46.834979,46.834979,46.834979,0.000223,0.000223,0.000223,0.000003,0.000003,0.000003
+VERIFCUSTO,mpi_allreduce,1,0.000223
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0758 init=0.0643 laco=23.8540 total=23.9183 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.075820,0.064264,23.853992,23.918257
+FASES,mpi_allreduce,2,23.598318,23.500729,23.695908,0.255071,0.157402,0.352740,0.000601,0.000521,0.000681
+VERIFCUSTO,mpi_allreduce,2,0.000862
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0517 init=0.0616 laco=11.6871 total=11.7487 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.051740,0.061577,11.687150,11.748727
+FASES,mpi_allreduce,4,11.422129,11.189342,11.645352,0.264241,0.040995,0.497024,0.000778,0.000763,0.000801
+VERIFCUSTO,mpi_allreduce,4,0.000696
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0522 init=0.0640 laco=6.1663 total=6.2303 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052199,0.063980,6.166283,6.230263
+FASES,mpi_allreduce,8,5.932551,5.879270,6.159385,0.232758,0.005832,0.286053,0.000970,0.000895,0.001062
+VERIFCUSTO,mpi_allreduce,8,0.000617
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0267 init=0.0832 laco=3.0649 total=3.1481 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026689,0.083210,3.064918,3.148128
+FASES,mpi_allreduce,16,2.949927,2.935994,3.044163,0.107045,0.012119,0.121477,0.007892,0.005350,0.010736
+VERIFCUSTO,mpi_allreduce,16,0.002261
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0138 init=0.0957 laco=1.6287 total=1.7243 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013766,0.095654,1.628660,1.724314
+FASES,mpi_allreduce,32,1.495234,1.465545,1.603074,0.116514,0.008250,0.147699,0.016607,0.014992,0.018662
+VERIFCUSTO,mpi_allreduce,32,0.002596
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0153 init=0.1996 laco=1.7015 total=1.9012 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015302,0.199616,1.701542,1.901158
+FASES,mpi_allreduce,64,1.474189,1.428245,1.564624,0.138957,0.023985,0.250273,0.087639,0.020061,0.232542
+VERIFCUSTO,mpi_allreduce,64,0.003620
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 4
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0154 init=0.2157 laco=1.7026 total=1.9182 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015365,0.215672,1.702577,1.918249
+FASES,mpi_allreduce,64,1.474015,1.430674,1.563305,0.139304,0.041993,0.247573,0.088417,0.019395,0.212878
+VERIFCUSTO,mpi_allreduce,64,0.003690
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0134 init=0.0953 laco=1.6251 total=1.7204 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013444,0.095302,1.625126,1.720429
+FASES,mpi_allreduce,32,1.493474,1.466134,1.595593,0.115290,0.013056,0.143870,0.015968,0.014052,0.018252
+VERIFCUSTO,mpi_allreduce,32,0.002688
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0264 init=0.0746 laco=3.1749 total=3.2495 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026436,0.074640,3.174897,3.249537
+FASES,mpi_allreduce,16,2.979232,2.935604,3.092462,0.187497,0.072701,0.231915,0.008098,0.005191,0.010526
+VERIFCUSTO,mpi_allreduce,16,0.002321
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0525 init=0.0638 laco=6.2589 total=6.3227 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052519,0.063805,6.258922,6.322726
+FASES,mpi_allreduce,8,5.930762,5.878968,6.256816,0.327179,0.000961,0.378999,0.000977,0.000825,0.001139
+VERIFCUSTO,mpi_allreduce,8,0.000634
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0518 init=0.0624 laco=11.2468 total=11.3091 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.051750,0.062350,11.246782,11.309132
+FASES,mpi_allreduce,4,11.206565,11.192308,11.245400,0.039522,0.000631,0.053789,0.000693,0.000664,0.000750
+VERIFCUSTO,mpi_allreduce,4,0.000631
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0763 init=0.0647 laco=22.4677 total=22.5324 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.076326,0.064743,22.467657,22.532400
+FASES,mpi_allreduce,2,22.445738,22.425312,22.466164,0.021303,0.000884,0.041722,0.000613,0.000606,0.000621
+VERIFCUSTO,mpi_allreduce,2,0.000884
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1251 init=0.0703 laco=46.6117 total=46.6820 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.125148,0.070329,46.611674,46.682003
+FASES,mpi_allreduce,1,46.611436,46.611436,46.611436,0.000232,0.000232,0.000232,0.000004,0.000004,0.000004
+VERIFCUSTO,mpi_allreduce,1,0.000232
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 5
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1252 init=0.0702 laco=45.0588 total=45.1290 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.125174,0.070190,45.058830,45.129020
+FASES,mpi_allreduce,1,45.058599,45.058599,45.058599,0.000225,0.000225,0.000225,0.000004,0.000004,0.000004
+VERIFCUSTO,mpi_allreduce,1,0.000225
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0761 init=0.0651 laco=22.4678 total=22.5329 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.076124,0.065051,22.467815,22.532866
+FASES,mpi_allreduce,2,22.452464,22.441166,22.463763,0.014675,0.003319,0.026031,0.000674,0.000616,0.000731
+VERIFCUSTO,mpi_allreduce,2,0.000819
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0517 init=0.0620 laco=11.7020 total=11.7640 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.051730,0.062021,11.701988,11.764009
+FASES,mpi_allreduce,4,11.428952,11.200088,11.634902,0.272319,0.066313,0.501189,0.000716,0.000685,0.000771
+VERIFCUSTO,mpi_allreduce,4,0.000698
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0522 init=0.0637 laco=6.2058 total=6.2695 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052210,0.063734,6.205783,6.269517
+FASES,mpi_allreduce,8,5.972450,5.878817,6.159026,0.232365,0.045778,0.325999,0.000964,0.000944,0.000980
+VERIFCUSTO,mpi_allreduce,8,0.000652
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0264 init=0.0812 laco=3.1476 total=3.2288 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026387,0.081156,3.147616,3.228772
+FASES,mpi_allreduce,16,2.970495,2.936320,3.096216,0.169101,0.042589,0.202918,0.007964,0.005723,0.009565
+VERIFCUSTO,mpi_allreduce,16,0.002209
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0136 init=0.0947 laco=1.6013 total=1.6959 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013599,0.094676,1.601268,1.695945
+FASES,mpi_allreduce,32,1.494384,1.465758,1.578662,0.090069,0.005436,0.120232,0.016437,0.014100,0.019104
+VERIFCUSTO,mpi_allreduce,32,0.002704
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0150 init=0.1897 laco=1.7033 total=1.8929 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015038,0.189658,1.703262,1.892920
+FASES,mpi_allreduce,64,1.473704,1.429614,1.559640,0.141078,0.043459,0.250758,0.087686,0.019777,0.211065
+VERIFCUSTO,mpi_allreduce,64,0.003659
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 6
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.1898 laco=1.7028 total=1.8926 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015211,0.189805,1.702791,1.892596
+FASES,mpi_allreduce,64,1.474392,1.430650,1.559302,0.139847,0.032234,0.248261,0.087752,0.019796,0.224360
+VERIFCUSTO,mpi_allreduce,64,0.003480
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0134 init=0.0951 laco=1.6271 total=1.7222 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013425,0.095114,1.627074,1.722188
+FASES,mpi_allreduce,32,1.496069,1.466142,1.606837,0.114531,0.003539,0.146837,0.016144,0.013789,0.018608
+VERIFCUSTO,mpi_allreduce,32,0.002659
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0267 init=0.0744 laco=3.1455 total=3.2199 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026679,0.074378,3.145497,3.219874
+FASES,mpi_allreduce,16,2.978748,2.935775,3.064907,0.158674,0.074396,0.202174,0.008005,0.006077,0.010613
+VERIFCUSTO,mpi_allreduce,16,0.002210
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0521 init=0.0636 laco=6.0113 total=6.0750 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052131,0.063614,6.011341,6.074954
+FASES,mpi_allreduce,8,5.906710,5.883949,6.008491,0.103656,0.001857,0.126432,0.000970,0.000922,0.001015
+VERIFCUSTO,mpi_allreduce,8,0.000713
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0519 init=0.0618 laco=11.9071 total=11.9689 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.051924,0.061787,11.907119,11.968906
+FASES,mpi_allreduce,4,11.383487,11.188519,11.905609,0.522869,0.000663,0.717855,0.000760,0.000727,0.000843
+VERIFCUSTO,mpi_allreduce,4,0.000663
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0767 init=0.0641 laco=23.4907 total=23.5548 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.076665,0.064149,23.490684,23.554833
+FASES,mpi_allreduce,2,22.958879,22.428533,23.489225,0.531214,0.000900,1.061528,0.000589,0.000556,0.000621
+VERIFCUSTO,mpi_allreduce,2,0.000900
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1258 init=0.0704 laco=45.0978 total=45.1682 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.125799,0.070380,45.097814,45.168193
+FASES,mpi_allreduce,1,45.097585,45.097585,45.097585,0.000223,0.000223,0.000223,0.000004,0.000004,0.000004
+VERIFCUSTO,mpi_allreduce,1,0.000223
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 7
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1250 init=0.0701 laco=45.0647 total=45.1348 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.125035,0.070127,45.064652,45.134779
+FASES,mpi_allreduce,1,45.064420,45.064420,45.064420,0.000227,0.000227,0.000227,0.000004,0.000004,0.000004
+VERIFCUSTO,mpi_allreduce,1,0.000227
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0776 init=0.0648 laco=23.6849 total=23.7498 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.077597,0.064838,23.684922,23.749761
+FASES,mpi_allreduce,2,23.073233,22.463033,23.683433,0.611076,0.000853,1.221299,0.000612,0.000588,0.000636
+VERIFCUSTO,mpi_allreduce,2,0.000853
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0519 init=0.0621 laco=11.2435 total=11.3056 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.051856,0.062106,11.243452,11.305558
+FASES,mpi_allreduce,4,11.203639,11.189984,11.242103,0.039147,0.000656,0.052793,0.000664,0.000613,0.000692
+VERIFCUSTO,mpi_allreduce,4,0.000656
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0521 init=0.0642 laco=6.0040 total=6.0682 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052147,0.064196,6.004045,6.068241
+FASES,mpi_allreduce,8,5.901110,5.879763,5.998862,0.102000,0.004233,0.123359,0.000927,0.000860,0.000970
+VERIFCUSTO,mpi_allreduce,8,0.000672
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0264 init=0.0741 laco=3.1026 total=3.1768 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026384,0.074137,3.102633,3.176770
+FASES,mpi_allreduce,16,2.958892,2.935708,3.058792,0.135789,0.033690,0.159842,0.007834,0.004994,0.011954
+VERIFCUSTO,mpi_allreduce,16,0.002225
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0136 init=0.0949 laco=1.6200 total=1.7149 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013608,0.094917,1.619968,1.714885
+FASES,mpi_allreduce,32,1.492892,1.466261,1.587283,0.110625,0.015152,0.138567,0.016063,0.014353,0.018179
+VERIFCUSTO,mpi_allreduce,32,0.002620
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0153 init=0.2036 laco=1.7024 total=1.9060 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015282,0.203594,1.702420,1.906014
+FASES,mpi_allreduce,64,1.473399,1.430272,1.559463,0.140644,0.035078,0.249753,0.087612,0.019245,0.219718
+VERIFCUSTO,mpi_allreduce,64,0.003564
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 8
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0149 init=0.2334 laco=1.7053 total=1.9387 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.014893,0.233366,1.705296,1.938662
+FASES,mpi_allreduce,64,1.474188,1.430454,1.553936,0.142625,0.013974,0.250960,0.087607,0.019824,0.243743
+VERIFCUSTO,mpi_allreduce,64,0.003427
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0139 init=0.0959 laco=1.5805 total=1.6764 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013871,0.095881,1.580494,1.676375
+FASES,mpi_allreduce,32,1.493573,1.465852,1.552086,0.069734,0.009978,0.098940,0.016769,0.014282,0.019668
+VERIFCUSTO,mpi_allreduce,32,0.003188
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0267 init=0.0740 laco=3.1585 total=3.2324 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026677,0.073967,3.158472,3.232439
+FASES,mpi_allreduce,16,2.983765,2.937666,3.084750,0.166928,0.063822,0.214884,0.007672,0.004740,0.011414
+VERIFCUSTO,mpi_allreduce,16,0.002206
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0522 init=0.0639 laco=6.1286 total=6.1926 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052192,0.063915,6.128638,6.192553
+FASES,mpi_allreduce,8,5.917849,5.881308,6.126107,0.209845,0.001487,0.246405,0.000940,0.000875,0.001038
+VERIFCUSTO,mpi_allreduce,8,0.000652
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0519 init=0.0615 laco=11.2198 total=11.2813 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.051915,0.061537,11.219762,11.281299
+FASES,mpi_allreduce,4,11.201431,11.182019,11.216292,0.017636,0.002777,0.037145,0.000691,0.000595,0.000742
+VERIFCUSTO,mpi_allreduce,4,0.000670
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0763 init=0.0642 laco=23.6186 total=23.6828 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.076303,0.064202,23.618638,23.682840
+FASES,mpi_allreduce,2,23.424211,23.350948,23.497474,0.193821,0.120553,0.267089,0.000603,0.000598,0.000608
+VERIFCUSTO,mpi_allreduce,2,0.000828
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1247 init=0.0708 laco=45.0951 total=45.1659 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.124681,0.070809,45.095057,45.165865
+FASES,mpi_allreduce,1,45.094829,45.094829,45.094829,0.000223,0.000223,0.000223,0.000003,0.000003,0.000003
+VERIFCUSTO,mpi_allreduce,1,0.000223
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 9
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1250 init=0.0704 laco=45.1847 total=45.2552 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.124950,0.070445,45.184737,45.255183
+FASES,mpi_allreduce,1,45.184512,45.184512,45.184512,0.000220,0.000220,0.000220,0.000004,0.000004,0.000004
+VERIFCUSTO,mpi_allreduce,1,0.000220
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0765 init=0.0646 laco=22.6053 total=22.6699 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.076518,0.064569,22.605309,22.669878
+FASES,mpi_allreduce,2,22.528614,22.455610,22.601617,0.076108,0.003146,0.149070,0.000585,0.000544,0.000627
+VERIFCUSTO,mpi_allreduce,2,0.000891
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0523 init=0.0617 laco=11.2885 total=11.3502 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.052303,0.061660,11.288527,11.350187
+FASES,mpi_allreduce,4,11.235267,11.217477,11.287169,0.052609,0.000671,0.070410,0.000650,0.000624,0.000686
+VERIFCUSTO,mpi_allreduce,4,0.000671
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0521 init=0.0640 laco=6.1646 total=6.2286 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052082,0.064000,6.164593,6.228593
+FASES,mpi_allreduce,8,5.942182,5.878813,6.122643,0.221473,0.040953,0.284808,0.000931,0.000859,0.001005
+VERIFCUSTO,mpi_allreduce,8,0.000641
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0265 init=0.0744 laco=3.1578 total=3.2323 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026535,0.074427,3.157825,3.232251
+FASES,mpi_allreduce,16,2.984652,2.936096,3.065933,0.165173,0.083358,0.214338,0.007939,0.005340,0.009541
+VERIFCUSTO,mpi_allreduce,16,0.002176
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0135 init=0.0949 laco=1.6187 total=1.7136 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013514,0.094891,1.618677,1.713568
+FASES,mpi_allreduce,32,1.498666,1.465925,1.590435,0.103258,0.010352,0.137653,0.016431,0.014650,0.018793
+VERIFCUSTO,mpi_allreduce,32,0.002753
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.2081 laco=1.6985 total=1.9067 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015240,0.208132,1.698541,1.906674
+FASES,mpi_allreduce,64,1.473428,1.427281,1.549009,0.136674,0.033722,0.248024,0.087619,0.019593,0.218680
+VERIFCUSTO,mpi_allreduce,64,0.003617
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 10
+k-means MPI (allreduce): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0151 init=0.2217 laco=1.7038 total=1.9255 s
+RESULTADO,mpi_allreduce,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,64,0.015087,0.221690,1.703826,1.925516
+FASES,mpi_allreduce,64,1.474348,1.430968,1.557491,0.140820,0.052578,0.248327,0.087793,0.020163,0.203568
+VERIFCUSTO,mpi_allreduce,64,0.003466
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (allreduce): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0137 init=0.0956 laco=1.6296 total=1.7252 s
+RESULTADO,mpi_allreduce,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,32,0.013725,0.095637,1.629566,1.725203
+FASES,mpi_allreduce,32,1.498422,1.465667,1.591900,0.114542,0.021069,0.148105,0.016252,0.014750,0.018018
+VERIFCUSTO,mpi_allreduce,32,0.002721
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0268 init=0.0742 laco=3.1234 total=3.1976 s
+RESULTADO,mpi_allreduce,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,16,0.026805,0.074187,3.123437,3.197624
+FASES,mpi_allreduce,16,2.960272,2.935792,3.071824,0.155207,0.042946,0.181007,0.007916,0.006419,0.010868
+VERIFCUSTO,mpi_allreduce,16,0.002137
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0523 init=0.0639 laco=6.2746 total=6.3386 s
+RESULTADO,mpi_allreduce,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,8,0.052269,0.063931,6.274639,6.338570
+FASES,mpi_allreduce,8,5.970524,5.878703,6.206273,0.303119,0.067318,0.395003,0.000989,0.000925,0.001040
+VERIFCUSTO,mpi_allreduce,8,0.000718
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0518 init=0.0621 laco=11.7427 total=11.8048 s
+RESULTADO,mpi_allreduce,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,4,0.051807,0.062067,11.742692,11.804759
+FASES,mpi_allreduce,4,11.502406,11.329674,11.724034,0.239568,0.017864,0.412355,0.000716,0.000652,0.000793
+VERIFCUSTO,mpi_allreduce,4,0.000666
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0765 init=0.0645 laco=22.4701 total=22.5346 s
+RESULTADO,mpi_allreduce,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,2,0.076499,0.064518,22.470089,22.534607
+FASES,mpi_allreduce,2,22.454695,22.443749,22.465640,0.014728,0.003798,0.025658,0.000664,0.000648,0.000681
+VERIFCUSTO,mpi_allreduce,2,0.000907
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (allreduce): P=1 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.1251 init=0.0705 laco=46.7976 total=46.8681 s
+RESULTADO,mpi_allreduce,1,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_allreduce,1,0.125091,0.070456,46.797631,46.868087
+FASES,mpi_allreduce,1,46.797397,46.797397,46.797397,0.000229,0.000229,0.000229,0.000004,0.000004,0.000004
+VERIFCUSTO,mpi_allreduce,1,0.000229
+TAMANHOS,mpi_allreduce,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098

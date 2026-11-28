@@ -1,0 +1,782 @@
+==== job 47994 (t4-verificacao-bcast) em 2026-11-28 17:25:38
+nos: atlantica[13-16]   DADOS=dados/ctu13_s1.bin K=16 AMOSTRA=100000 SEMENTE=42 REPS=10
+git: 41f9278
+---- lscpu (no atlantica13)
+CPU(s):                          16
+Thread(s) per core:              2
+Core(s) per socket:              4
+Socket(s):                       2
+NUMA node(s):                    2
+Model name:                      Intel(R) Xeon(R) CPU           E5520  @ 2.27GHz
+---- como o Slurm conta as CPUs deste no (os scripts supoem CPUTot=16)
+CoresPerSocket=4 CPUTot=16 Sockets=2 ThreadsPerCore=2 
+---- Open MPI
+mpirun (Open MPI) 4.1.1
+---- entrada
+-rw-r--r-- 1 cp33013 CP330 225970900 Nov 28 16:21 dados/ctu13_s1.bin
+-rw-r--r-- 1 cp33013 CP330      1046 Nov 28 16:21 dados/ctu13_s1.json
+====
+DISTRIBUICAO P=2 (srun -N 1 -n 2 -c 2 --cpu-bind=cores --distribution=block ):       2 atlantica14 
+MASCARA P=2 cpu-bind=MASK - atlantica14, task  1  1 [635461]: mask 0x202 set
+MASCARA P=2 cpu-bind=MASK - atlantica14, task  0  0 [635460]: mask 0x101 set
+DISTRIBUICAO P=4 (srun -N 1 -n 4 -c 2 --cpu-bind=cores --distribution=block ):       4 atlantica14 
+MASCARA P=4 cpu-bind=MASK - atlantica14, task  0  0 [635476]: mask 0x101 set
+MASCARA P=4 cpu-bind=MASK - atlantica14, task  3  3 [635479]: mask 0x808 set
+MASCARA P=4 cpu-bind=MASK - atlantica14, task  1  1 [635477]: mask 0x202 set
+MASCARA P=4 cpu-bind=MASK - atlantica14, task  2  2 [635478]: mask 0x404 set
+DISTRIBUICAO P=8 (srun -N 1 -n 8 -c 2 --cpu-bind=cores --distribution=block ):       8 atlantica14 
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  1  1 [635495]: mask 0x202 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  5  5 [635499]: mask 0x2020 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  0  0 [635494]: mask 0x101 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  2  2 [635496]: mask 0x404 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  4  4 [635498]: mask 0x1010 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  6  6 [635500]: mask 0x4040 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  7  7 [635501]: mask 0x8080 set
+MASCARA P=8 cpu-bind=MASK - atlantica14, task  3  3 [635497]: mask 0x808 set
+DISTRIBUICAO P=16 (srun -N 2 -n 16 -c 2 --cpu-bind=cores --distribution=block ):       8 atlantica14       8 atlantica15 
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  7  7 [635523]: mask 0x8080 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  1  1 [635517]: mask 0x202 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  3  3 [635519]: mask 0x808 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  5  5 [635521]: mask 0x2020 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  2  2 [635518]: mask 0x404 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  4  4 [635520]: mask 0x1010 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  6  6 [635522]: mask 0x4040 set
+MASCARA P=16 cpu-bind=MASK - atlantica14, task  0  0 [635516]: mask 0x101 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 15  7 [829810]: mask 0x8080 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task  8  0 [829803]: mask 0x101 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task  9  1 [829804]: mask 0x202 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 11  3 [829806]: mask 0x808 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 13  5 [829808]: mask 0x2020 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 12  4 [829807]: mask 0x1010 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 14  6 [829809]: mask 0x4040 set
+MASCARA P=16 cpu-bind=MASK - atlantica15, task 10  2 [829805]: mask 0x404 set
+DISTRIBUICAO P=32 (srun -N 4 -n 32 -c 2 --cpu-bind=cores --distribution=block ):       8 atlantica13       8 atlantica14       8 atlantica15       8 atlantica16       1 srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node. 
+MASCARA P=32 cpu-bind=MASK - atlantica14, task  9  1 [635541]: mask 0x202 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 19  3 [829827]: mask 0x808 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  1  1 [562978]: mask 0x202 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 15  7 [635547]: mask 0x8080 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 21  5 [829829]: mask 0x2020 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  3  3 [562980]: mask 0x808 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task  8  0 [635540]: mask 0x101 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 17  1 [829825]: mask 0x202 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  5  5 [562982]: mask 0x2020 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 10  2 [635542]: mask 0x404 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 23  7 [829831]: mask 0x8080 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  7  7 [562984]: mask 0x8080 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 11  3 [635543]: mask 0x808 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 18  2 [829826]: mask 0x404 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  2  2 [562979]: mask 0x404 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 13  5 [635545]: mask 0x2020 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 20  4 [829828]: mask 0x1010 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  4  4 [562981]: mask 0x1010 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 12  4 [635544]: mask 0x1010 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 22  6 [829830]: mask 0x4040 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  6  6 [562983]: mask 0x4040 set
+MASCARA P=32 cpu-bind=MASK - atlantica14, task 14  6 [635546]: mask 0x4040 set
+MASCARA P=32 cpu-bind=MASK - atlantica15, task 16  0 [829824]: mask 0x101 set
+MASCARA P=32 cpu-bind=MASK - atlantica13, task  0  0 [562977]: mask 0x101 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 31  7 [586796]: mask 0x8080 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 25  1 [586790]: mask 0x202 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 26  2 [586791]: mask 0x404 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 27  3 [586792]: mask 0x808 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 29  5 [586794]: mask 0x2020 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 24  0 [586789]: mask 0x101 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 30  6 [586795]: mask 0x4040 set
+MASCARA P=32 cpu-bind=MASK - atlantica16, task 28  4 [586793]: mask 0x1010 set
+DISTRIBUICAO P=64 (srun -N 4 -n 64 -c 1 --cpu-bind=threads --distribution=block ):      16 atlantica13      16 atlantica14      16 atlantica15      16 atlantica16 
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 51  3 [586815]: mask 0x200 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 49  1 [586813]: mask 0x2 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 56  8 [586820]: mask 0x10 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 50  2 [586814]: mask 0x100 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 53  5 [586817]: mask 0x8 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 55  7 [586819]: mask 0x800 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 59 11 [586823]: mask 0x2000 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 62 14 [586826]: mask 0x4000 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 48  0 [586812]: mask 0x1 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 63 15 [586827]: mask 0x8000 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 58 10 [586822]: mask 0x1000 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 54  6 [586818]: mask 0x400 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 60 12 [586824]: mask 0x40 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 61 13 [586825]: mask 0x80 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 52  4 [586816]: mask 0x4 set
+MASCARA P=64 cpu-bind=MASK - atlantica16, task 57  9 [586821]: mask 0x20 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 16  0 [635561]: mask 0x1 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 18  2 [635563]: mask 0x100 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 20  4 [635565]: mask 0x4 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 21  5 [635566]: mask 0x8 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 25  9 [635570]: mask 0x20 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 29 13 [635574]: mask 0x80 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 22  6 [635567]: mask 0x400 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 27 11 [635572]: mask 0x2000 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 28 12 [635573]: mask 0x40 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 17  1 [635562]: mask 0x2 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 31 15 [635576]: mask 0x8000 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 19  3 [635564]: mask 0x200 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 26 10 [635571]: mask 0x1000 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 30 14 [635575]: mask 0x4000 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 23  7 [635568]: mask 0x800 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  7  7 [563043]: mask 0x800 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  0  0 [563036]: mask 0x1 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  3  3 [563039]: mask 0x200 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  5  5 [563041]: mask 0x8 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  2  2 [563038]: mask 0x100 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  1  1 [563037]: mask 0x2 set
+MASCARA P=64 cpu-bind=MASK - atlantica14, task 24  8 [635569]: mask 0x10 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  4  4 [563040]: mask 0x4 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  6  6 [563042]: mask 0x400 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  8  8 [563044]: mask 0x10 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task  9  9 [563045]: mask 0x20 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 12 12 [563048]: mask 0x40 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 13 13 [563049]: mask 0x80 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 14 14 [563050]: mask 0x4000 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 15 15 [563051]: mask 0x8000 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 10 10 [563046]: mask 0x1000 set
+MASCARA P=64 cpu-bind=MASK - atlantica13, task 11 11 [563047]: mask 0x2000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 36  4 [829849]: mask 0x4 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 45 13 [829858]: mask 0x80 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 34  2 [829847]: mask 0x100 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 35  3 [829848]: mask 0x200 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 37  5 [829850]: mask 0x8 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 41  9 [829854]: mask 0x20 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 42 10 [829855]: mask 0x1000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 39  7 [829852]: mask 0x800 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 33  1 [829846]: mask 0x2 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 46 14 [829859]: mask 0x4000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 32  0 [829845]: mask 0x1 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 40  8 [829853]: mask 0x10 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 43 11 [829856]: mask 0x2000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 38  6 [829851]: mask 0x400 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 47 15 [829860]: mask 0x8000 set
+MASCARA P=64 cpu-bind=MASK - atlantica15, task 44 12 [829857]: mask 0x40 set
+---- repeticao 1
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0767 init=0.0646 laco=23.4841 total=23.5487 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.076665,0.064569,23.484140,23.548710
+FASES,mpi_bcast,2,22.954695,22.427154,23.482237,0.528660,0.001349,1.055971,0.000779,0.000553,0.001005
+VERIFCUSTO,mpi_bcast,2,0.001349
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0523 init=0.0629 laco=11.8420 total=11.9048 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.052296,0.062871,11.841974,11.904845
+FASES,mpi_bcast,4,11.495511,11.322566,11.831746,0.345657,0.009519,0.518559,0.000802,0.000708,0.000860
+VERIFCUSTO,mpi_bcast,4,0.001138
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0522 init=0.0637 laco=6.0532 total=6.1169 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052230,0.063721,6.053150,6.116871
+FASES,mpi_bcast,8,5.966738,5.879913,6.050137,0.085358,0.002024,0.172125,0.001049,0.000958,0.001112
+VERIFCUSTO,mpi_bcast,8,0.001718
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0268 init=0.0832 laco=3.1625 total=3.2457 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.026836,0.083183,3.162543,3.245726
+FASES,mpi_bcast,16,2.993882,2.936507,3.118615,0.159757,0.033381,0.217075,0.008804,0.004251,0.010582
+VERIFCUSTO,mpi_bcast,16,0.014795
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0138 init=0.0954 laco=1.6815 total=1.7769 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013788,0.095352,1.681546,1.776898
+FASES,mpi_bcast,32,1.496526,1.465946,1.587596,0.165919,0.075305,0.200007,0.018617,0.014781,0.026221
+VERIFCUSTO,mpi_bcast,32,0.072622
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.2028 laco=1.8081 total=2.0110 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.015153,0.202847,1.808135,2.010982
+FASES,mpi_bcast,64,1.490589,1.435930,1.591514,0.226624,0.128482,0.359132,0.089473,0.013071,0.224948
+VERIFCUSTO,mpi_bcast,64,0.106938
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 2
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.2062 laco=1.8060 total=2.0122 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.015208,0.206195,1.805971,2.012166
+FASES,mpi_bcast,64,1.491538,1.437535,1.599428,0.222920,0.105120,0.349344,0.089993,0.016105,0.236485
+VERIFCUSTO,mpi_bcast,64,0.094137
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0135 init=0.0951 laco=1.6515 total=1.7466 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013461,0.095050,1.651515,1.746565
+FASES,mpi_bcast,32,1.497181,1.465863,1.555211,0.133821,0.075196,0.169011,0.020073,0.016220,0.027302
+VERIFCUSTO,mpi_bcast,32,0.071296
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x150ccc029b20: collective timeout seq=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x150ccc029b20: COLL_FENCE_TREE state seq=0 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1344 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1346 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt contrib:
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1347 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 [1:atlantica14] false
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_UPFWD upfw=COLL_SND_ACTIVE dfwd=COLL_SND_NONE
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x14f7d802b9d0: collective timeout seq=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x14f7d802b9d0: COLL_FENCE_TREE state seq=0 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1355 [pmixp_coll_tree_log] mpi/pmix: ERROR: child contribs [1]:
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1381 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 done contrib: -
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1383 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 wait contrib: atlantica15
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_COLLECT upfw=COLL_SND_NONE dfwd=COLL_SND_NONE
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x150ccc029b20: collective timeout seq=1
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x150ccc029b20: COLL_FENCE_TREE state seq=1 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1344 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1346 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt contrib:
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1347 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 [1:atlantica14] false
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_UPFWD upfw=COLL_SND_ACTIVE dfwd=COLL_SND_NONE
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x14f7d802b9d0: collective timeout seq=1
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x14f7d802b9d0: COLL_FENCE_TREE state seq=1 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1355 [pmixp_coll_tree_log] mpi/pmix: ERROR: child contribs [1]:
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1381 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 done contrib: -
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1383 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 wait contrib: atlantica15
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_COLLECT upfw=COLL_SND_NONE dfwd=COLL_SND_NONE
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0315 init=0.0741 laco=3.1383 total=3.2124 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.031485,0.074068,3.138291,3.212360
+FASES,mpi_bcast,16,2.958805,2.927169,3.104331,0.170502,0.024049,0.204311,0.008874,0.005410,0.011309
+VERIFCUSTO,mpi_bcast,16,0.015338
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0524 init=0.0641 laco=6.2076 total=6.2717 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052428,0.064075,6.207605,6.271681
+FASES,mpi_bcast,8,5.988498,5.877576,6.155620,0.218085,0.051023,0.328991,0.001019,0.000957,0.001059
+VERIFCUSTO,mpi_bcast,8,0.001362
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0513 init=0.0619 laco=11.9714 total=12.0333 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.051285,0.061910,11.971360,12.033270
+FASES,mpi_bcast,4,11.447105,11.219221,11.969564,0.523458,0.001103,0.751283,0.000793,0.000692,0.000851
+VERIFCUSTO,mpi_bcast,4,0.001103
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0761 init=0.0646 laco=22.4919 total=22.5565 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.076065,0.064620,22.491916,22.556536
+FASES,mpi_bcast,2,22.467870,22.460664,22.475077,0.023240,0.016260,0.030220,0.000800,0.000578,0.001023
+VERIFCUSTO,mpi_bcast,2,0.001305
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 3
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0759 init=0.0645 laco=22.4811 total=22.5456 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.075921,0.064501,22.481132,22.545633
+FASES,mpi_bcast,2,22.456626,22.434058,22.479194,0.023688,0.001369,0.046007,0.000812,0.000567,0.001056
+VERIFCUSTO,mpi_bcast,2,0.001369
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0529 init=0.0626 laco=11.2378 total=11.3004 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.052902,0.062570,11.237800,11.300371
+FASES,mpi_bcast,4,11.202305,11.190682,11.235748,0.034655,0.001248,0.046227,0.000837,0.000785,0.000886
+VERIFCUSTO,mpi_bcast,4,0.001185
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0522 init=0.0639 laco=6.0992 total=6.1630 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052211,0.063880,6.099159,6.163039
+FASES,mpi_bcast,8,5.912330,5.877745,6.096331,0.185654,0.001498,0.220253,0.001169,0.001100,0.001321
+VERIFCUSTO,mpi_bcast,8,0.001001
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0265 init=0.0835 laco=3.1387 total=3.2222 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.026533,0.083485,3.138687,3.222172
+FASES,mpi_bcast,16,2.965543,2.935020,3.058886,0.164493,0.069532,0.195819,0.008569,0.004537,0.010589
+VERIFCUSTO,mpi_bcast,16,0.017277
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0133 init=0.0952 laco=1.6954 total=1.7906 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013310,0.095240,1.695360,1.790600
+FASES,mpi_bcast,32,1.496698,1.465635,1.584385,0.178398,0.090331,0.212731,0.019654,0.016131,0.026713
+VERIFCUSTO,mpi_bcast,32,0.070511
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0150 init=0.2057 laco=1.7910 total=1.9968 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.014968,0.205745,1.791036,1.996781
+FASES,mpi_bcast,64,1.474778,1.435510,1.554966,0.223482,0.115591,0.340197,0.091490,0.015328,0.229027
+VERIFCUSTO,mpi_bcast,64,0.100122
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 4
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.2120 laco=1.7955 total=2.0075 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.015156,0.212048,1.795464,2.007512
+FASES,mpi_bcast,64,1.473735,1.437268,1.551742,0.227908,0.112297,0.341066,0.092343,0.017127,0.236358
+VERIFCUSTO,mpi_bcast,64,0.103280
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0135 init=0.0954 laco=1.6844 total=1.7798 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013539,0.095418,1.684410,1.779827
+FASES,mpi_bcast,32,1.492058,1.466312,1.585868,0.173170,0.078137,0.200289,0.018654,0.015702,0.025051
+VERIFCUSTO,mpi_bcast,32,0.073566
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x147420032100: collective timeout seq=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x147420032100: COLL_FENCE_TREE state seq=0 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1355 [pmixp_coll_tree_log] mpi/pmix: ERROR: child contribs [1]:
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1381 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 done contrib: -
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1383 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 wait contrib: atlantica15
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_COLLECT upfw=COLL_SND_NONE dfwd=COLL_SND_NONE
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x14697002d4e0: collective timeout seq=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x14697002d4e0: COLL_FENCE_TREE state seq=0 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1344 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1346 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt contrib:
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1347 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 [1:atlantica14] false
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_UPFWD upfw=COLL_SND_ACTIVE dfwd=COLL_SND_NONE
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x147420032100: collective timeout seq=1
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x147420032100: COLL_FENCE_TREE state seq=1 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1355 [pmixp_coll_tree_log] mpi/pmix: ERROR: child contribs [1]:
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1381 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 done contrib: -
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1383 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 wait contrib: atlantica15
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_COLLECT upfw=COLL_SND_NONE dfwd=COLL_SND_NONE
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0309 init=0.0766 laco=3.0714 total=3.1480 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.030931,0.076618,3.071406,3.148024
+FASES,mpi_bcast,16,2.940494,2.929613,3.037431,0.122033,0.027365,0.131386,0.008790,0.004429,0.011654
+VERIFCUSTO,mpi_bcast,16,0.014562
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x14697002d4e0: collective timeout seq=1
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x14697002d4e0: COLL_FENCE_TREE state seq=1 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1344 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1346 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt contrib:
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1347 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 [1:atlantica14] false
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_UPFWD upfw=COLL_SND_ACTIVE dfwd=COLL_SND_NONE
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0527 init=0.0636 laco=6.2281 total=6.2918 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052715,0.063621,6.228140,6.291761
+FASES,mpi_bcast,8,5.930218,5.879285,6.224783,0.296890,0.002372,0.347765,0.001028,0.000940,0.001084
+VERIFCUSTO,mpi_bcast,8,0.001758
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0519 init=0.0636 laco=11.8593 total=11.9229 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.051897,0.063588,11.859338,11.922926
+FASES,mpi_bcast,4,11.485529,11.216744,11.817941,0.373003,0.040690,0.641745,0.000804,0.000705,0.000845
+VERIFCUSTO,mpi_bcast,4,0.001272
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0759 init=0.0643 laco=22.4672 total=22.5316 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.075923,0.064314,22.467245,22.531559
+FASES,mpi_bcast,2,22.452313,22.439437,22.465188,0.014168,0.001513,0.026823,0.000756,0.000542,0.000970
+VERIFCUSTO,mpi_bcast,2,0.001304
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 5
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0764 init=0.0650 laco=22.4847 total=22.5497 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.076381,0.065007,22.484657,22.549665
+FASES,mpi_bcast,2,22.457354,22.431839,22.482870,0.026555,0.001254,0.051856,0.000743,0.000532,0.000954
+VERIFCUSTO,mpi_bcast,2,0.001254
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0517 init=0.0624 laco=11.2413 total=11.3037 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.051690,0.062437,11.241303,11.303740
+FASES,mpi_bcast,4,11.203198,11.189360,11.239134,0.037288,0.001380,0.051093,0.000814,0.000769,0.000855
+VERIFCUSTO,mpi_bcast,4,0.001187
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0521 init=0.0637 laco=6.3139 total=6.3776 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052076,0.063665,6.313892,6.377557
+FASES,mpi_bcast,8,6.009451,5.881726,6.244694,0.303423,0.068271,0.431172,0.001007,0.000926,0.001058
+VERIFCUSTO,mpi_bcast,8,0.001323
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0266 init=0.0742 laco=3.1803 total=3.2545 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.026594,0.074192,3.180339,3.254531
+FASES,mpi_bcast,16,2.975038,2.936344,3.110372,0.196439,0.060125,0.236069,0.008783,0.003972,0.011804
+VERIFCUSTO,mpi_bcast,16,0.013934
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0135 init=0.0955 laco=1.6768 total=1.7723 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013516,0.095536,1.676769,1.772304
+FASES,mpi_bcast,32,1.493537,1.465999,1.584361,0.163636,0.071896,0.194297,0.019108,0.015539,0.026348
+VERIFCUSTO,mpi_bcast,32,0.065131
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.2004 laco=1.7852 total=1.9856 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.015246,0.200353,1.785198,1.985551
+FASES,mpi_bcast,64,1.474181,1.432650,1.553526,0.218198,0.098538,0.338429,0.091515,0.014116,0.233860
+VERIFCUSTO,mpi_bcast,64,0.090635
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 6
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.2020 laco=1.7916 total=1.9936 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.015173,0.201963,1.791598,1.993560
+FASES,mpi_bcast,64,1.472701,1.434130,1.549918,0.225545,0.123070,0.345189,0.091933,0.012276,0.221295
+VERIFCUSTO,mpi_bcast,64,0.106577
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0137 init=0.0954 laco=1.6788 total=1.7742 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013670,0.095410,1.678754,1.774164
+FASES,mpi_bcast,32,1.492099,1.465861,1.583802,0.167619,0.074524,0.195654,0.018661,0.015274,0.025342
+VERIFCUSTO,mpi_bcast,32,0.073491
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0268 init=0.0741 laco=3.1354 total=3.2095 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.026786,0.074115,3.135391,3.209507
+FASES,mpi_bcast,16,2.974285,2.935095,3.064724,0.152277,0.063245,0.193668,0.008729,0.004161,0.011204
+VERIFCUSTO,mpi_bcast,16,0.016337
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0522 init=0.0635 laco=5.9156 total=5.9791 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052224,0.063496,5.915589,5.979086
+FASES,mpi_bcast,8,5.894763,5.882257,5.911016,0.019797,0.003520,0.032349,0.001024,0.000978,0.001084
+VERIFCUSTO,mpi_bcast,8,0.001635
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0517 init=0.0620 laco=11.7932 total=11.8552 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.051700,0.061977,11.793179,11.855156
+FASES,mpi_bcast,4,11.430567,11.209410,11.770930,0.361783,0.021497,0.582874,0.000827,0.000749,0.000893
+VERIFCUSTO,mpi_bcast,4,0.001280
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0762 init=0.0647 laco=22.5032 total=22.5679 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.076160,0.064724,22.503221,22.567944
+FASES,mpi_bcast,2,22.465342,22.429858,22.500825,0.037073,0.001843,0.072302,0.000801,0.000551,0.001050
+VERIFCUSTO,mpi_bcast,2,0.001339
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 7
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0769 init=0.0644 laco=22.5752 total=22.6396 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.076881,0.064427,22.575181,22.639609
+FASES,mpi_bcast,2,22.507722,22.442194,22.573250,0.066645,0.001377,0.131913,0.000808,0.000552,0.001063
+VERIFCUSTO,mpi_bcast,2,0.001377
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0517 init=0.0616 laco=11.4286 total=11.4902 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.051723,0.061647,11.428553,11.490200
+FASES,mpi_bcast,4,11.370393,11.332426,11.421807,0.057298,0.005884,0.095204,0.000859,0.000821,0.000918
+VERIFCUSTO,mpi_bcast,4,0.001346
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0526 init=0.0636 laco=6.2010 total=6.2646 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052604,0.063614,6.200999,6.264613
+FASES,mpi_bcast,8,5.955190,5.880093,6.168224,0.244804,0.031767,0.319893,0.000998,0.000967,0.001022
+VERIFCUSTO,mpi_bcast,8,0.001629
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0267 init=0.0744 laco=3.1104 total=3.1848 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.026707,0.074379,3.110449,3.184828
+FASES,mpi_bcast,16,2.962604,2.935857,3.053966,0.138855,0.048361,0.167132,0.008902,0.003867,0.012162
+VERIFCUSTO,mpi_bcast,16,0.015804
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0135 init=0.0954 laco=1.6938 total=1.7893 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013509,0.095446,1.693828,1.789274
+FASES,mpi_bcast,32,1.494992,1.466208,1.575844,0.179097,0.099839,0.211326,0.019336,0.015587,0.026519
+VERIFCUSTO,mpi_bcast,32,0.069778
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0153 init=0.2041 laco=1.7874 total=1.9915 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.015272,0.204122,1.787408,1.991530
+FASES,mpi_bcast,64,1.474355,1.431347,1.549759,0.218712,0.124681,0.336998,0.093066,0.019061,0.219383
+VERIFCUSTO,mpi_bcast,64,0.106631
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 8
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.1918 laco=1.7874 total=1.9792 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.015169,0.191760,1.787429,1.979189
+FASES,mpi_bcast,64,1.473417,1.431099,1.554204,0.220932,0.124112,0.340665,0.091766,0.015662,0.216360
+VERIFCUSTO,mpi_bcast,64,0.107371
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0135 init=0.0951 laco=1.6829 total=1.7780 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013531,0.095101,1.682883,1.777984
+FASES,mpi_bcast,32,1.491343,1.466016,1.579477,0.172162,0.084363,0.200541,0.018893,0.015857,0.025462
+VERIFCUSTO,mpi_bcast,32,0.068839
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0268 init=0.0747 laco=3.1184 total=3.1931 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.026773,0.074654,3.118409,3.193063
+FASES,mpi_bcast,16,2.962762,2.935514,3.059839,0.146805,0.048721,0.174423,0.008705,0.003997,0.011765
+VERIFCUSTO,mpi_bcast,16,0.014694
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0524 init=0.0639 laco=6.2879 total=6.3518 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052432,0.063874,6.287895,6.351769
+FASES,mpi_bcast,8,5.960216,5.881686,6.285275,0.326681,0.001713,0.405217,0.000994,0.000903,0.001038
+VERIFCUSTO,mpi_bcast,8,0.001312
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0517 init=0.0624 laco=12.1400 total=12.2024 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.051722,0.062373,12.140007,12.202380
+FASES,mpi_bcast,4,11.506904,11.220620,12.136850,0.632283,0.002437,0.918499,0.000815,0.000718,0.000882
+VERIFCUSTO,mpi_bcast,4,0.001143
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0757 init=0.0642 laco=23.4530 total=23.5173 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.075719,0.064232,23.453022,23.517253
+FASES,mpi_bcast,2,22.945290,22.439405,23.451176,0.506973,0.001313,1.012633,0.000753,0.000531,0.000976
+VERIFCUSTO,mpi_bcast,2,0.001313
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 9
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0757 init=0.0645 laco=23.2612 total=23.3258 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.075692,0.064535,23.261231,23.325766
+FASES,mpi_bcast,2,22.850928,22.442434,23.259423,0.409556,0.001280,0.817833,0.000741,0.000527,0.000955
+VERIFCUSTO,mpi_bcast,2,0.001280
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0515 init=0.0619 laco=11.4622 total=11.5241 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.051532,0.061868,11.462244,11.524112
+FASES,mpi_bcast,4,11.269694,11.190233,11.457392,0.191751,0.004119,0.271171,0.000796,0.000732,0.000834
+VERIFCUSTO,mpi_bcast,4,0.001066
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0524 init=0.0637 laco=6.2683 total=6.3320 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052446,0.063691,6.268301,6.331992
+FASES,mpi_bcast,8,5.969289,5.877624,6.255582,0.297925,0.011534,0.389628,0.001082,0.001013,0.001176
+VERIFCUSTO,mpi_bcast,8,0.001111
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0265 init=0.0744 laco=3.0702 total=3.1445 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.026541,0.074380,3.070165,3.144545
+FASES,mpi_bcast,16,2.951685,2.935982,3.033988,0.109625,0.031837,0.124869,0.008753,0.004212,0.011040
+VERIFCUSTO,mpi_bcast,16,0.016203
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0136 init=0.0954 laco=1.6878 total=1.7832 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013629,0.095367,1.687799,1.783167
+FASES,mpi_bcast,32,1.494530,1.466036,1.578840,0.173887,0.088828,0.203877,0.018899,0.015508,0.025576
+VERIFCUSTO,mpi_bcast,32,0.068156
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0149 init=0.1972 laco=1.7857 total=1.9829 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.014946,0.197207,1.785696,1.982903
+FASES,mpi_bcast,64,1.474714,1.432736,1.556878,0.218211,0.120728,0.334473,0.091229,0.018485,0.219119
+VERIFCUSTO,mpi_bcast,64,0.101540
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+---- repeticao 10
+k-means MPI (bcast): P=64 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0152 init=0.1994 laco=1.7864 total=1.9858 s
+RESULTADO,mpi_bcast,64,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,64,0.015223,0.199391,1.786444,1.985835
+FASES,mpi_bcast,64,1.475516,1.433137,1.554105,0.216916,0.120132,0.335937,0.092670,0.017368,0.217823
+VERIFCUSTO,mpi_bcast,64,0.099859
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+k-means MPI (bcast): P=32 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0136 init=0.0955 laco=1.6855 total=1.7810 s
+RESULTADO,mpi_bcast,32,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,32,0.013574,0.095497,1.685528,1.781026
+FASES,mpi_bcast,32,1.494141,1.465931,1.579481,0.171754,0.084860,0.202235,0.019204,0.015463,0.026577
+VERIFCUSTO,mpi_bcast,32,0.069436
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x148ae802c700: collective timeout seq=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x148ae802c700: COLL_FENCE_TREE state seq=0 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1355 [pmixp_coll_tree_log] mpi/pmix: ERROR: child contribs [1]:
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1381 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 done contrib: -
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1383 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 wait contrib: atlantica15
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_COLLECT upfw=COLL_SND_NONE dfwd=COLL_SND_NONE
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x14fad402a1a0: collective timeout seq=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x14fad402a1a0: COLL_FENCE_TREE state seq=0 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1344 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1346 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt contrib:
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1347 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 [1:atlantica14] false
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_UPFWD upfw=COLL_SND_ACTIVE dfwd=COLL_SND_NONE
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x14fad402a1a0: collective timeout seq=1
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x14fad402a1a0: COLL_FENCE_TREE state seq=1 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1344 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt host: 1:atlantica14
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1346 [pmixp_coll_tree_log] mpi/pmix: ERROR: prnt contrib:
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1347 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 [1:atlantica14] false
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_UPFWD upfw=COLL_SND_ACTIVE dfwd=COLL_SND_NONE
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica15: error: atlantica15 [1] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1317 [pmixp_coll_tree_reset_if_to] mpi/pmix: ERROR: 0x148ae802c700: collective timeout seq=1
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll.c:281 [pmixp_coll_log] mpi/pmix: ERROR: Dumping collective state
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1333 [pmixp_coll_tree_log] mpi/pmix: ERROR: 0x148ae802c700: COLL_FENCE_TREE state seq=1 contribs: loc=1/prnt=0/child=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1338 [pmixp_coll_tree_log] mpi/pmix: ERROR: my peerid: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1341 [pmixp_coll_tree_log] mpi/pmix: ERROR: root host: 0:atlantica13
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1355 [pmixp_coll_tree_log] mpi/pmix: ERROR: child contribs [1]:
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1381 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 done contrib: -
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1383 [pmixp_coll_tree_log] mpi/pmix: ERROR: 	 wait contrib: atlantica15
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1388 [pmixp_coll_tree_log] mpi/pmix: ERROR: status: coll=COLL_COLLECT upfw=COLL_SND_NONE dfwd=COLL_SND_NONE
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1392 [pmixp_coll_tree_log] mpi/pmix: ERROR: dfwd status: dfwd_cb_cnt=0, dfwd_cb_wait=0
+slurmstepd-atlantica14: error: atlantica14 [0] /pmixp_coll_tree.c:1394 [pmixp_coll_tree_log] mpi/pmix: ERROR: bufs (offset/size): upfw 86/16415, dfwd 67/16415
+k-means MPI (bcast): P=16 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0324 init=0.0834 laco=3.1190 total=3.2024 s
+RESULTADO,mpi_bcast,16,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,16,0.032356,0.083403,3.118975,3.202378
+FASES,mpi_bcast,16,2.954713,2.931469,3.057652,0.155489,0.051223,0.178869,0.008697,0.003895,0.011544
+VERIFCUSTO,mpi_bcast,16,0.011071
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=8 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0527 init=0.0639 laco=6.1332 total=6.1972 s
+RESULTADO,mpi_bcast,8,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,8,0.052740,0.063950,6.133249,6.197199
+FASES,mpi_bcast,8,5.928115,5.878759,6.124782,0.204097,0.007475,0.253440,0.001033,0.000962,0.001088
+VERIFCUSTO,mpi_bcast,8,0.001763
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=4 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0515 init=0.0624 laco=11.6373 total=11.6996 s
+RESULTADO,mpi_bcast,4,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,4,0.051533,0.062351,11.637259,11.699610
+FASES,mpi_bcast,4,11.300738,11.188351,11.635248,0.335700,0.001211,0.448129,0.000818,0.000778,0.000855
+VERIFCUSTO,mpi_bcast,4,0.001211
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
+k-means MPI (bcast): P=2 N=2824636 D=20 K=16 amostra=100000 semente=42
+iteracoes=36 inercia=3.9743585065e+13 checksum=5738913094438
+tempo: io=0.0762 init=0.0645 laco=22.4785 total=22.5430 s
+RESULTADO,mpi_bcast,2,2824636,20,16,36,3.9743585065e+13,5738913094438
+TEMPOS,mpi_bcast,2,0.076216,0.064513,22.478487,22.543000
+FASES,mpi_bcast,2,22.463991,22.454245,22.473736,0.013699,0.004147,0.023251,0.000792,0.000602,0.000981
+VERIFCUSTO,mpi_bcast,2,0.001220
+TAMANHOS,mpi_bcast,378631,1019245,29633,660510,92120,50846,101748,36943,141870,14173,77034,58434,22586,96637,17128,27098
