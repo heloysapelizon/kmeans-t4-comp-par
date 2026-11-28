@@ -125,7 +125,10 @@ Estes parâmetros estão em `config.sh` e em `slurm/comum.sh`.
     divide entre os processos: o k-means++ roda só no processo 0 e a atualização é
     replicada em todos;
   - o `RESULTADO` de referência.
-- **Execução:** `./kmeans_seq`, 10 vezes, em 1 nó.
+- **Execução:** `srun ./kmeans_seq`, 10 vezes, em 1 nó, com o mesmo `-c 2 --cpu-bind=cores`
+  do P = 1 (`roda 1`). Rodando direto, sem `srun`, o processo fica solto entre núcleos e
+  sockets: na medição de 28/11 a sequencial deu 47,0 s contra 45,2 s do MPI com P = 1, e a
+  eficiência passou de 1 (`resultados/anteriores/t4-seq-t1-47932.out`).
 
 ### fases: `slurm/fases.sbatch`
 
