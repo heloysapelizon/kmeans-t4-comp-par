@@ -1,0 +1,30 @@
+==== job 48110 (t4-diagnostico-nos) em 2026-11-28 21:19:33
+nos: atlantica[13-14]   DADOS=dados/ctu13_s1.bin K=16 AMOSTRA=100000 SEMENTE=42 REPS=10
+git: 488bd6b
+---- lscpu (no atlantica13)
+CPU(s):                          16
+Thread(s) per core:              2
+Core(s) per socket:              4
+Socket(s):                       2
+NUMA node(s):                    2
+Model name:                      Intel(R) Xeon(R) CPU           E5520  @ 2.27GHz
+---- como o Slurm conta as CPUs deste no (os scripts supoem CPUTot=16)
+CoresPerSocket=4 CPUTot=16 Sockets=2 ThreadsPerCore=2 
+---- Open MPI
+mpirun (Open MPI) 4.1.1
+---- entrada
+-rw-r--r-- 1 cp33013 CP330 225970900 Nov 28 16:21 dados/ctu13_s1.bin
+-rw-r--r-- 1 cp33013 CP330      1046 Nov 28 16:21 dados/ctu13_s1.json
+====
+DIAG,atlantica14,kmeans_seq,1,44.786624
+DIAG,atlantica13,kmeans_seq,1,47.094921
+DIAG,atlantica14,kmeans_mpi,1,46.779602
+DIAG,atlantica13,kmeans_mpi,1,49.303192
+DIAG,atlantica14,kmeans_seq,2,44.772777
+DIAG,atlantica13,kmeans_seq,2,47.151840
+DIAG,atlantica14,kmeans_mpi,2,45.170670
+DIAG,atlantica13,kmeans_mpi,2,49.340140
+DIAG,atlantica14,kmeans_seq,3,44.695971
+DIAG,atlantica13,kmeans_seq,3,47.058851
+DIAG,atlantica14,kmeans_mpi,3,45.243560
+DIAG,atlantica13,kmeans_mpi,3,47.559644
