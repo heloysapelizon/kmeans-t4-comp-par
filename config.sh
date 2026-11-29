@@ -14,9 +14,12 @@ SEMENTE=42
 # Repeticoes por configuracao (mesma convencao do T2/T3).
 REPS=10
 
-# Os mesmos 4 nos em todos os jobs. A sequencial roda no primeiro; P <= 8 no
-# primeiro, P = 16 nos dois primeiros, P = 32 e 64 nos quatro (secao 5).
-NOS="atlantica13,atlantica14,atlantica15,atlantica16"
+# Os mesmos 4 nos em todos os jobs. A sequencial roda no primeiro da lista. Nas
+# paralelas, P <= 8 usa 1 no, P = 16 usa 2 e P = 32 e 64 usam os 4 (secao 5),
+# escolhidos pelo Slurm dentro do job: nas medicoes de 28/11 ele pos P <= 8 no
+# atlantica14, por isso ele vem primeiro. Os nos nao sao iguais: o atlantica14
+# e ~5% mais rapido que o atlantica13 (resultados/t4-diagnostico-nos-*.out).
+NOS="atlantica14,atlantica13,atlantica15,atlantica16"
 
 # Particao do Slurm (vazio = padrao).
 PARTICAO="LAD_geral"

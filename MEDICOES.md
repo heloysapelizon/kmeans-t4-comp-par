@@ -126,9 +126,14 @@ Estes parâmetros estão em `config.sh` e em `slurm/comum.sh`.
     replicada em todos;
   - o `RESULTADO` de referência.
 - **Execução:** `srun ./kmeans_seq`, 10 vezes, em 1 nó, com o mesmo `-c 2 --cpu-bind=cores`
-  do P = 1 (`roda 1`). Rodando direto, sem `srun`, o processo fica solto entre núcleos e
-  sockets: na medição de 28/11 a sequencial deu 47,0 s contra 45,2 s do MPI com P = 1, e a
-  eficiência passou de 1 (`resultados/anteriores/t4-seq-t1-47932.out`).
+  do P = 1 (`roda 1`).
+- **No mesmo nó em que rodaram P = 1 a 8.** Os nós não são idênticos: o diagnóstico
+  (`slurm/diagnostico-nos.sbatch`, saída em `resultados/t4-diagnostico-nos-*.out`) deu
+  `kmeans_seq` com 47,1 s no atlantica13 e 44,7 s no atlantica14. Na 1ª medição de 28/11 a
+  sequencial rodou no atlantica13 e P = 1 a 8 no atlantica14 (o Slurm escolhe o nó dentro
+  do job), e a eficiência passou de 1 (`resultados/anteriores/t4-seq-t1-*.out`). Por isso o
+  atlantica14 é o primeiro de `NOS`. Confira nas linhas `DISTRIBUICAO` da série fases que
+  P = 1 a 8 rodaram no mesmo nó do cabeçalho da seq-t1.
 
 ### fases: `slurm/fases.sbatch`
 

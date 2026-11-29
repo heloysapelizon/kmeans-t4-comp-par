@@ -3,9 +3,8 @@
 # Da T1 (numerador do speed-up), a fracao sequencial s (linha SEQFRAC, para o
 # teto de Amdahl) e a referencia de equivalencia (linha RESULTADO, secao 4).
 # Roda com o mesmo srun e o mesmo binding do P = 1 (roda 1: -c 2,
-# --cpu-bind=cores): sem isso o Linux move o processo entre nucleos e sockets,
-# a sequencial fica ~4% mais lenta que o MPI com P = 1 e a eficiencia passa
-# de 1 (resultados/anteriores/t4-seq-t1-47932.out).
+# --cpu-bind=cores), no primeiro no de NOS, que deve ser o mesmo em que P = 1 a
+# 8 rodaram: os nos diferem em ~5% (config.sh, MEDICOES.md).
 #SBATCH --job-name=t4-seq-t1
 #SBATCH --nodes=1
 #SBATCH --exclusive
