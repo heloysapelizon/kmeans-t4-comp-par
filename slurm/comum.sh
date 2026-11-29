@@ -50,7 +50,7 @@ cpt_para() {
 # (cores); com -c 1 (P = 64, HT), preso a uma thread (threads). Com
 # --cpu-bind=none (a 1a medicao), o Linux chegou a por dois processos nas duas
 # threads do mesmo nucleo com P = 32: um processo 2x mais lento e os outros 31
-# esperando por ele (resultados/cpu-bind-none/).
+# esperando por ele (saidas no historico do git, commit e4ccf71).
 bind_para() {
     if [ "$(cpt_para "$1")" -eq 2 ]; then echo cores; else echo threads; fi
 }

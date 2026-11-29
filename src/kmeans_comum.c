@@ -1,8 +1,8 @@
 /* kmeans_comum.c — nucleo do k-means usado pelas duas versoes.
  *
  * Adaptado de seq_kmeans.c (Wei-keng Liao, 2005; Serban Giuroiu, 2011;
- * licenca MIT, ver LICENSE na raiz; o arquivo original continua em
- * seq_kmeans.c na raiz deste fork). Do original vem o laco de Lloyd:
+ * github.com/serban/kmeans, licenca MIT, ver LICENSE na raiz; o original esta
+ * no historico do git deste fork). Do original vem o laco de Lloyd:
  * find_nearest_cluster() -> mais_proximo(), o corpo do do/while -> passo_local()
  * e a media das somas -> atualiza_centroides().
  *

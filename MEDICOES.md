@@ -79,7 +79,7 @@ Estes parâmetros estão em `config.sh` e em `slurm/comum.sh`.
   - Na primeira medição, com `--cpu-bind=none` (como no T3), o Linux chegou a pôr dois
     processos nas duas threads do mesmo núcleo com P = 32 em 4 ou 5 das 10 repetições:
     um processo 2× mais lento e os outros 31 esperando por ele na verificação. Essas
-    saídas ficam em `resultados/cpu-bind-none/`, fora da análise, como exemplo de espera.
+    saídas estão no histórico do git (commit `e4ccf71`, `resultados/cpu-bind-none/`).
 - **Região medida:** depois de uma barreira, da inicialização (amostra, k-means++ e
   `MPI_Bcast` dos centroides) até a parada. T = init + laço. A leitura do arquivo (`io`)
   e o resumo final ficam de fora e são impressos separados.
@@ -131,7 +131,7 @@ Estes parâmetros estão em `config.sh` e em `slurm/comum.sh`.
   (`slurm/diagnostico-nos.sbatch`, saída em `resultados/t4-diagnostico-nos-*.out`) deu
   `kmeans_seq` com 47,1 s no atlantica13 e 44,7 s no atlantica14. Na 1ª medição de 28/11 a
   sequencial rodou no atlantica13 e P = 1 a 8 no atlantica14 (o Slurm escolhe o nó dentro
-  do job), e a eficiência passou de 1 (`resultados/anteriores/t4-seq-t1-*.out`). Por isso o
+  do job), e a eficiência passou de 1 (saídas no histórico do git). Por isso o
   atlantica14 é o primeiro de `NOS`. Confira nas linhas `DISTRIBUICAO` da série fases que
   P = 1 a 8 rodaram no mesmo nó do cabeçalho da seq-t1.
 
@@ -352,9 +352,11 @@ Se só o `eval.py` mudou (por exemplo, `--limiar` ou `--min-rotulados`), não pr
 k-means de novo: o `membros.bin` é o mesmo. Rode só o `eval.py` e guarde a saída em
 `resultados/eval.txt`; a tabela que está no `t4-avaliacao-*.out` fica desatualizada.
 
-Os passos 3 a 6 podem ser submetidos juntos com `./slurm/submete.sh`. Todos usam
-`--exclusive` nos mesmos nós, então o Slurm os executa um por vez. Submeter um por vez só
-serve para conferir cada saída antes da próxima.
+**Limite do LAD: no máximo 2 jobs por usuário na fila.** Submeta em duas rodadas,
+`./slurm/submete.sh seq-t1 fases` e, quando os dois saírem da fila,
+`./slurm/submete.sh verificacao-bcast avaliacao`. Sem argumentos, o `submete.sh` tenta os 4
+de uma vez, o 3º é recusado e o script para. Todos usam `--exclusive` nos mesmos nós, então o
+Slurm os executa um por vez.
 
 ### 7. Conferir as saídas
 

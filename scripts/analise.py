@@ -11,10 +11,10 @@ as execucoes) e gera, em resultados/:
   fases.png          barras empilhadas por P: computacao, verificacao (custo =
                      soma, nas iteracoes, do menor tempo entre os processos, linha
                      VERIFCUSTO; espera = media - custo), troca
-  verificacao.png    Allreduce x P broadcasts (se verificacao.sbatch rodou)
+  verificacao.png    Allreduce x P broadcasts (se verificacao-bcast.sbatch rodou)
 
-Saidas sem VERIFCUSTO (as de resultados/cpu-bind-none/) usam como custo o menor
-tempo total de verificacao entre os processos (FASES), que o superestima.
+Saidas sem VERIFCUSTO (anteriores a essa linha) usam como custo o menor tempo
+total de verificacao entre os processos (FASES), que o superestima.
 
 Uso: python3 scripts/analise.py [arquivos.out ...]
 """
@@ -66,7 +66,7 @@ def main():
         for f in glob.glob(f"resultados/t4-{c}-[0-9]*.out"))
     res, tempos, fases, custo, seqfrac = le(arquivos)
     if ("seq", 1) not in tempos:
-        sys.exit("faltam execucoes da sequencial (sequencial.sbatch)")
+        sys.exit("faltam execucoes da sequencial (seq-t1.sbatch)")
     saida = Path("resultados")
     saida.mkdir(exist_ok=True)
 

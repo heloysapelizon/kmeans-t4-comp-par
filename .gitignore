@@ -1,36 +1,13 @@
-# Mac OS X
-.DS_Store
-
-# Vim
-*.swp
-
-# Emacs
-\#*#
-*~
-
-# Eclipse
-.project
-.classpath
-.settings
-
-# Ctags and Cscope
-tags
-cscope.*
-
-# Development
+# binarios e objetos (make)
 *.o
-gmon.out
-
-# K-Means
-profiles
-*.cluster_centres
-*.membership
-
-# T4
-dados/
 kmeans_seq
 kmeans_mpi
+
+# entrada e saidas grandes (scripts/preparar.sh, kmeans -o)
+dados/
+*.binetflow
 resultados/*.bin
+
+# Python e sistema
 __pycache__/
-*.binetflow
-*.binetflow
+.DS_Store

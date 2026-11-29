@@ -21,10 +21,9 @@ O núcleo (`src/kmeans_comum.c`) é adaptado de `seq_kmeans.c`, de **Wei-keng Li
 ([github.com/serban/kmeans](https://github.com/serban/kmeans), licença MIT, ver `LICENSE`).
 Este repositório é um fork dele.
 
-Os arquivos na raiz (`seq_*.c`, `mpi_*.c`, `omp_*.c`, `cuda_*.cu`, `file_io.c`, `kmeans.h`,
-`README`) são os originais e **não são compilados nem usados** neste trabalho. O código do T4
-está em `src/` e `scripts/`. O `Makefile` da raiz foi substituído; o original está no
-histórico do git.
+Os arquivos originais (versões sequencial, OpenMP, MPI e CUDA, dados de exemplo e o
+`Makefile`) foram removidos deste fork: estão no repositório de origem e no histórico do git.
+O código do T4 está em `src/`, `scripts/` e `slurm/`.
 
 O pacote original inclui uma versão MPI (`mpi_kmeans.c`), que **não foi usada**: a versão
 paralela deste trabalho foi escrita a partir da sequencial adaptada, seguindo as três fases.
@@ -96,7 +95,25 @@ background.
 | `scripts/analise.py` | equivalência, tabela, speed-up/Amdahl, eficiência, fases |
 | `scripts/eval.py` | clusters × rótulos (detecção de botnet) |
 | `scripts/gera_sintetico.py` | dados falsos no formato do CTU-13, para testes |
+| `resultados/` | saídas do Slurm (`t4-*.out`), `tabela.csv` e gráficos |
 | `MEDICOES.md` | **o que o enunciado exige medir e o roteiro completo no Atlântica** |
+
+## Resultados
+
+Medidos no Atlântica (nós atlantica13 a 16, 2 × Xeon E5520, 8 núcleos físicos e 16 threads
+por nó, Open MPI 4.1.1), CTU-13 cenário 1 (N = 2.824.636 fluxos, D = 20), K = 16, mediana
+de 10 repetições. Todas as 141 execuções param em 36 iterações, com a mesma inércia e o mesmo
+checksum.
+
+| P | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|---|---|
+| T (s) | 45,19 | 22,62 | 11,72 | 6,25 | 3,22 | 1,71 | 1,91 |
+| speed-up | 0,99 | 1,98 | 3,82 | 7,16 | 13,88 | 26,10 | 23,47 |
+| eficiência | 0,99 | 0,99 | 0,95 | 0,89 | 0,87 | 0,82 | 0,37 |
+
+T1 = 44,74 s, s = 0,00147. Detalhes em `resultados/tabela.csv` e nos gráficos de
+`resultados/`. A sequencial roda no mesmo nó de P = 1 a 8 (atlantica14), porque os nós não
+são idênticos: o atlantica13 é ~5% mais lento (`resultados/t4-diagnostico-nos-48110.out`).
 
 ## Rodar no Atlântica
 
@@ -106,7 +123,8 @@ O passo a passo está em [`MEDICOES.md`](MEDICOES.md). Resumo:
 make
 bash scripts/preparar.sh 1             # CTU-13, cenário 1 -> dados/ctu13_s1.*
 ./slurm/submete.sh calibra             # escolher DADOS e K em config.sh
-./slurm/submete.sh                     # seq-t1, fases, verificacao-bcast, avaliacao
+./slurm/submete.sh seq-t1 fases        # o LAD aceita no máximo 2 jobs por usuário na fila
+./slurm/submete.sh verificacao-bcast avaliacao   # depois que os dois primeiros saírem da fila
 python3 scripts/analise.py             # resultados/tabela.csv e gráficos
 ```
 

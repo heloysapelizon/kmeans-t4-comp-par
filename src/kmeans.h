@@ -2,8 +2,9 @@
  *
  * Base: seq_kmeans.c de Wei-keng Liao (Northwestern University, 2005), na
  * versao publicada por Serban Giuroiu (github.com/serban/kmeans, licenca MIT,
- * ver LICENSE na raiz). Este repositorio e um fork dele; o original continua
- * em seq_kmeans.c na raiz. Mudancas estao listadas em kmeans_comum.c.
+ * ver LICENSE na raiz). Este repositorio e um fork dele; os arquivos originais
+ * estao no repositorio de origem e no historico do git. Mudancas estao listadas
+ * em kmeans_comum.c.
  *
  * Formato do arquivo de entrada (gerado por scripts/prep.py):
  *   char    magic[4] = "KMQ1"
